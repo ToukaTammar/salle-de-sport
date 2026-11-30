@@ -1,93 +1,90 @@
-
 openapi: 3.0.3
 
 info:
-  title: API de gestion de salle de sport
-  description: API permettant de gérer les abonnements et leurs renouvellements.
+  title: API de gestion des abonnements - Salle de sport
+  description: API pour consulter, renouveler et enregistrer le paiement des abonnements.
   version: 1.0.0
 
 servers:
-  - url: http://localhost:8080/api
-    description: Serveur de développement
+  - url: http://localhost:8080
+    description: Serveur local de développement
 
 tags:
   - name: Abonnements
-    description: Consultation des abonnements
-  - name: Renouvellements
-    description: Gestion des renouvellements et des paiements
+    description: Consultation et renouvellement des abonnements
 
 paths:
 
-  # US-01 : Consulter son abonnement
   /adherents/me/abonnement:
     get:
+      summary: Consulter son abonnement actuel (US-01)
+      operationId: consulterMonAbonnement
       tags:
         - Abonnements
-      summary: Consulter son abonnement
-      description: Permet à un adhérent de consulter son abonnement actuel.
-      operationId: consulterAbonnement
-
       responses:
-        '200':
-          description: Abonnement consulté avec succès
+        "200":
+          description: Abonnement récupéré avec succès
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Abonnement'
-              example:
-                formule: Mensuelle
-                statut: Actif
-                dateDebut: '2026-11-01'
-                dateFin: '2026-11-30'
-
-        '400':
-          description: Demande invalide ou consultation refusée
+                $ref: "#/components/schemas/Abonnement"
+        "400":
+          description: Requête invalide
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Erreur'
-              example:
-                message: Impossible de consulter cet abonnement.
+                $ref: "#/components/schemas/Erreur"
 
-  # US-02 : Demander le renouvellement en ligne
   /adherents/me/renouvellements:
     post:
-      tags:
-        - Renouvellements
-      summary: Demander le renouvellement d'un abonnement
-      description: Permet à un adhérent de demander le renouvellement de son abonnement en ligne.
+      summary: Demander le renouvellement de son abonnement (US-02)
+      description: >
+        L'adhérent demande le renouvellement de son abonnement
+        en ligne. Le paiement est effectué à l'accueil.
+        Le nouvel abonnement commence le lendemain de la date
+        de fin de l'abonnement précédent.
       operationId: demanderRenouvellement
-
+      tags:
+        - Abonnements
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemandeRenouvellement"
+            example: {}
       responses:
-        '201':
+        "201":
           description: Demande de renouvellement créée
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Renouvellement'
-              example:
-                id: 15
-                statut: DEMANDE
-                message: Demande de renouvellement enregistrée.
-
-        '400':
-          description: Demande refusée car une règle métier n'est pas respectée
+                $ref: "#/components/schemas/Renouvellement"
+        "400":
+          description: Demande invalide
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Erreur'
-              example:
-                message: Le renouvellement ne respecte pas les conditions autorisées.
+                $ref: "#/components/schemas/Erreur"
+        "409":
+          description: >
+            Conflit avec l'état actuel de l'abonnement.
+            Par exemple, une demande de renouvellement existe déjà,
+            si cette règle est confirmée.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
 
-  # US-11 : Enregistrer le paiement du renouvellement
   /renouvellements/{id}/paiement:
     post:
+      summary: Enregistrer le paiement d'un renouvellement (US-11)
+      description: >
+        Le personnel d'accueil enregistre le paiement
+        du renouvellement demandé par l'adhérent.
+      operationId: enregistrerPaiementRenouvellement
       tags:
-        - Renouvellements
-      summary: Enregistrer le paiement d'un renouvellement
-      description: Permet au personnel de l'accueil d'enregistrer le paiement d'un renouvellement.
-      operationId: enregistrerPaiement
-
+        - Abonnements
       parameters:
         - name: id
           in: path
@@ -95,101 +92,120 @@ paths:
           description: Identifiant du renouvellement
           schema:
             type: integer
-          example: 15
-
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Paiement'
-            example:
-              montant: 50
-              modePaiement: Especes
-
       responses:
-        '201':
-          description: Paiement enregistré avec succès
+        "201":
+          description: Paiement enregistré
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PaiementEnregistre'
-              example:
-                id: 8
-                idRenouvellement: 15
-                statut: PAYE
-                message: Paiement enregistré avec succès.
-
-        '400':
-          description: Paiement refusé car une règle métier n'est pas respectée
+                $ref: "#/components/schemas/PaiementEnregistre"
+        "400":
+          description: Requête invalide
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Erreur'
-              example:
-                message: Le paiement ne respecte pas les conditions autorisées.
+                $ref: "#/components/schemas/Erreur"
+        "409":
+          description: >
+            Conflit avec l'état actuel du renouvellement,
+            par exemple si le paiement a déjà été enregistré.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
 
 components:
-
   schemas:
 
     Abonnement:
       type: object
       properties:
+        id:
+          type: integer
+          example: 12
         formule:
           type: string
-          example: Mensuelle
-        statut:
-          type: string
-          example: Actif
+          example: Essentiel
         dateDebut:
           type: string
           format: date
+          example: "2026-09-01"
         dateFin:
           type: string
           format: date
+          example: "2026-11-30"
+        statut:
+          type: string
+          example: ACTIF
+      required:
+        - id
+        - formule
+        - dateDebut
+        - dateFin
+        - statut
+
+    DemandeRenouvellement:
+      type: object
+      description: >
+        Corps de la demande de renouvellement.
+        Les données à transmettre doivent être confirmées
+        avec le client. Aucun champ métier supplémentaire
+        n'est actuellement spécifié.
+      example: {}
 
     Renouvellement:
       type: object
       properties:
         id:
           type: integer
+          example: 15
         statut:
           type: string
-          example: DEMANDE
-        message:
+          example: EN_ATTENTE_PAIEMENT
+        dateDebutNouvelAbonnement:
           type: string
-
-    Paiement:
-      type: object
+          format: date
+          example: "2026-12-01"
+        dateFinTolerance:
+          type: string
+          format: date
+          example: "2026-12-03"
       required:
-        - montant
-        - modePaiement
-      properties:
-        montant:
-          type: number
-          format: double
-          minimum: 0
-        modePaiement:
-          type: string
-          example: Especes
+        - id
+        - statut
+        - dateDebutNouvelAbonnement
 
     PaiementEnregistre:
       type: object
       properties:
         id:
           type: integer
-        idRenouvellement:
+          example: 27
+        renouvellementId:
           type: integer
+          example: 15
         statut:
           type: string
           example: PAYE
-        message:
+        datePaiement:
           type: string
+          format: date
+          example: "2026-12-01"
+      required:
+        - id
+        - renouvellementId
+        - statut
+        - datePaiement
 
     Erreur:
       type: object
       properties:
+        code:
+          type: string
+          example: DEMANDE_INVALIDE
         message:
           type: string
-          example: Une règle métier n'est pas respectée.
+          example: La demande ne peut pas être traitée.
+      required:
+        - code
+        - message
