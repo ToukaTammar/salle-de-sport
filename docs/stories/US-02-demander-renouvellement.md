@@ -16,7 +16,9 @@
 - [ ] Étant donné qu’un adhérent majeur dispose d’un compte, quand il demande le renouvellement en ligne, alors le système enregistre sa demande.
 - [ ] Étant donné qu’un renouvellement a été demandé en ligne, quand l’adhérent se présente pendant les trois jours suivant la fin de son abonnement, alors les règles de tolérance sont appliquées avec les horaires et limites de sa formule.
 - [ ] Étant donné que le renouvellement est payé à l’accueil, quand le nouvel abonnement prend effet, alors sa date de début correspond au lendemain de la date de fin de l’abonnement précédent.
+- [ ] Étant donné qu'un adhérent majeur dispose d'un abonnement pouvant être renouvelé, quand il soumet une demande de  renouvellement valide, alors le système crée une demande de renouvellement en attente de paiement.
 
 ## Points ouverts
 - Les conséquences détaillées d’un paiement effectué après le délai de trois jours restent à préciser (PO-08).
 - La méthode d’authentification du compte reste à préciser (PO-01).
+- La formule actuelle de l’adhérent est reconduite automatiquement lors de sa demande de renouvellement.
