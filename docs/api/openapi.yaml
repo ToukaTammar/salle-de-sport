@@ -1,0 +1,195 @@
+
+openapi: 3.0.3
+
+info:
+  title: API de gestion de salle de sport
+  description: API permettant de gérer les abonnements et leurs renouvellements.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/api
+    description: Serveur de développement
+
+tags:
+  - name: Abonnements
+    description: Consultation des abonnements
+  - name: Renouvellements
+    description: Gestion des renouvellements et des paiements
+
+paths:
+
+  # US-01 : Consulter son abonnement
+  /adherents/me/abonnement:
+    get:
+      tags:
+        - Abonnements
+      summary: Consulter son abonnement
+      description: Permet à un adhérent de consulter son abonnement actuel.
+      operationId: consulterAbonnement
+
+      responses:
+        '200':
+          description: Abonnement consulté avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Abonnement'
+              example:
+                formule: Mensuelle
+                statut: Actif
+                dateDebut: '2026-11-01'
+                dateFin: '2026-11-30'
+
+        '400':
+          description: Demande invalide ou consultation refusée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+              example:
+                message: Impossible de consulter cet abonnement.
+
+  # US-02 : Demander le renouvellement en ligne
+  /adherents/me/renouvellements:
+    post:
+      tags:
+        - Renouvellements
+      summary: Demander le renouvellement d'un abonnement
+      description: Permet à un adhérent de demander le renouvellement de son abonnement en ligne.
+      operationId: demanderRenouvellement
+
+      responses:
+        '201':
+          description: Demande de renouvellement créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Renouvellement'
+              example:
+                id: 15
+                statut: DEMANDE
+                message: Demande de renouvellement enregistrée.
+
+        '400':
+          description: Demande refusée car une règle métier n'est pas respectée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+              example:
+                message: Le renouvellement ne respecte pas les conditions autorisées.
+
+  # US-11 : Enregistrer le paiement du renouvellement
+  /renouvellements/{id}/paiement:
+    post:
+      tags:
+        - Renouvellements
+      summary: Enregistrer le paiement d'un renouvellement
+      description: Permet au personnel de l'accueil d'enregistrer le paiement d'un renouvellement.
+      operationId: enregistrerPaiement
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identifiant du renouvellement
+          schema:
+            type: integer
+          example: 15
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Paiement'
+            example:
+              montant: 50
+              modePaiement: Especes
+
+      responses:
+        '201':
+          description: Paiement enregistré avec succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaiementEnregistre'
+              example:
+                id: 8
+                idRenouvellement: 15
+                statut: PAYE
+                message: Paiement enregistré avec succès.
+
+        '400':
+          description: Paiement refusé car une règle métier n'est pas respectée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+              example:
+                message: Le paiement ne respecte pas les conditions autorisées.
+
+components:
+
+  schemas:
+
+    Abonnement:
+      type: object
+      properties:
+        formule:
+          type: string
+          example: Mensuelle
+        statut:
+          type: string
+          example: Actif
+        dateDebut:
+          type: string
+          format: date
+        dateFin:
+          type: string
+          format: date
+
+    Renouvellement:
+      type: object
+      properties:
+        id:
+          type: integer
+        statut:
+          type: string
+          example: DEMANDE
+        message:
+          type: string
+
+    Paiement:
+      type: object
+      required:
+        - montant
+        - modePaiement
+      properties:
+        montant:
+          type: number
+          format: double
+          minimum: 0
+        modePaiement:
+          type: string
+          example: Especes
+
+    PaiementEnregistre:
+      type: object
+      properties:
+        id:
+          type: integer
+        idRenouvellement:
+          type: integer
+        statut:
+          type: string
+          example: PAYE
+        message:
+          type: string
+
+    Erreur:
+      type: object
+      properties:
+        message:
+          type: string
+          example: Une règle métier n'est pas respectée.
