@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="cas-utilisation-salle-sport" name="Cas d&#39;utilisation">
+    <mxGraphModel dx="1493" dy="961" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;spacingTop=12;fontStyle=1;fontSize=18;strokeWidth=2;" value="Système de gestion de salle de sport" vertex="1">
+          <mxGeometry height="760" width="850" x="270" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="adherent" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="Adhérent majeur" vertex="1">
+          <mxGeometry height="110" width="90" x="70" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="accueil" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="Agent d&#39;accueil" vertex="1">
+          <mxGeometry height="110" width="90" x="70" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="gerant" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="Gérant" vertex="1">
+          <mxGeometry height="110" width="90" x="1190" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="coach" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;" value="Coach" vertex="1">
+          <mxGeometry height="110" width="90" x="1190" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="us01" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-01&lt;div&gt;Consulter son abonnement&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="210" x="390" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="us02" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-02&lt;div&gt;Demander un renouvellement&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="230" x="690" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="us03" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-03&lt;div&gt;Enregistrer une suspension&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="210" x="390" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="us04" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-04&lt;div&gt;Contrôler une entrée&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="230" x="690" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="us05" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-05\nGérer les formules" vertex="1">
+          <mxGeometry height="65" width="210" x="390" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="us06" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-06&lt;div&gt;Consulter les statistiques de fréquentation&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="230" x="690" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="us07" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-07\nConsulter le taux de renouvellement" vertex="1">
+          <mxGeometry height="65" width="210" x="390" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="us08" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-08&lt;div&gt;Signaler un prêt de carte&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="230" x="690" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="us09" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-09\nPrononcer / lever une exclusion" vertex="1">
+          <mxGeometry height="65" width="210" x="390" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="us10" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-10&lt;div&gt;Autoriser une entrée exceptionnelle&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="230" x="690" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="us11" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-11\nEnregistrer le paiement" vertex="1">
+          <mxGeometry height="65" width="210" x="390" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="us12" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-12&lt;div&gt;Consulter les statistiques horaires&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="230" x="690" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="us13" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=1.5;fontSize=12;" value="US-13\nImporter les données des adhérents" vertex="1">
+          <mxGeometry height="55" width="260" x="520" y="735" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us01_adherent" edge="1" parent="1" source="adherent" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us01" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us02_adherent" edge="1" parent="1" source="adherent" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us02" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us03_accueil" edge="1" parent="1" source="accueil" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us03" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us04_accueil" edge="1" parent="1" source="accueil" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us04" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us05_gerant" edge="1" parent="1" source="gerant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us05" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us06_gerant" edge="1" parent="1" source="gerant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us06" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us07_gerant" edge="1" parent="1" source="gerant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us07" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us08_accueil" edge="1" parent="1" source="accueil" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us08" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us09_gerant" edge="1" parent="1" source="gerant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us09" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us11_accueil" edge="1" parent="1" source="accueil" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us12_coach" edge="1" parent="1" source="coach" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_us13_gerant" edge="1" parent="1" source="gerant" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_us10" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=15;align=left;verticalAlign=middle;fontSize=11;" value="À confirmer avec l&#39;équipe :\nqui autorise une entrée exceptionnelle ?" vertex="1">
+          <mxGeometry height="75" width="170" x="930" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="N0AfhYZk5P5pP_EsJrZj-1" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.4;" target="us10" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1190" y="330" as="sourcePoint" />
+            <mxPoint x="693" y="746" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
