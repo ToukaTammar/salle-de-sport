@@ -12,6 +12,8 @@ servers:
 tags:
   - name: Abonnements
     description: Consultation et renouvellement des abonnements
+  - name: Accès
+    description: Contrôle d'accès à la salle
 
 paths:
 
@@ -113,6 +115,41 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Erreur"
+  /acces/controles:
+    post:
+      summary: Contrôler l'accès d'un adhérent (US-04)
+      description: >
+        L'agent d'accueil scanne la carte ; le système vérifie jour, exclusion,
+        suspension, validité, horaire et limite quotidienne, enregistre la
+        tentative et renvoie la décision. Une entrée refusée ne peut pas être forcée (RM-17).
+      operationId: controlerAcces
+      tags:
+        - Accès
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemandeControle"
+      responses:
+        "201":
+          description: Entrée acceptée (tentative enregistrée)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DecisionAcces"
+        "403":
+          description: Entrée refusée, avec le motif et la règle (tentative enregistrée)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DecisionAcces"
+        "404":
+          description: Adhérent inconnu
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
 
 components:
   schemas:
@@ -209,3 +246,19 @@ components:
       required:
         - code
         - message
+
+    DemandeControle:
+      type: object
+      required: [adherent, date, heure]
+      properties:
+        adherent: {type: string, example: "ESS"}
+        date: {type: string, format: date, example: "2026-11-16"}
+        heure: {type: string, example: "10:00"}
+
+    DecisionAcces:
+      type: object
+      properties:
+        statut: {type: string, enum: ["acceptée", "refusée"]}
+        message: {type: string}
+        regle: {type: string, nullable: true, example: "RM-08"}
+        verifications: {type: array, items: {type: string}}
